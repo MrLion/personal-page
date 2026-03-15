@@ -1155,9 +1155,10 @@
         LinkedIn
       </a>
     </div>
-    <form class="contact-form reveal" action="https://formsubmit.co/ajax/george@mishchenko.us" method="POST" id="contact-form">
+    <form class="contact-form reveal" action="https://formsubmit.co/george@mishchenko.us" method="POST" id="contact-form">
       <input type="hidden" name="_captcha" value="false">
       <input type="hidden" name="_subject" value="New message from mishchenko.us">
+      <input type="hidden" name="_next" value="https://www.mishchenko.us/?sent=1">
       <input type="text" name="name" placeholder="Your Name" required>
       <input type="email" name="email" placeholder="Your Email" required>
       <textarea name="message" placeholder="Your Message" required></textarea>
@@ -1233,36 +1234,19 @@
     });
   });
 
-  // Contact form
-  const form = document.getElementById('contact-form');
-  if (form) {
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const btn = form.querySelector('button');
-      const status = document.getElementById('form-status');
-      btn.disabled = true;
-      btn.textContent = 'Sending...';
-      try {
-        const data = Object.fromEntries(new FormData(form));
-        const res = await fetch(form.action, {
-          method: 'POST',
-          body: JSON.stringify(data),
-          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }
-        });
-        if (res.ok) {
-          status.textContent = 'Message sent — thank you!';
-          status.className = 'form-status success';
-          form.reset();
-        } else {
-          throw new Error('Failed');
-        }
-      } catch {
-        status.textContent = 'Something went wrong. Please try again or reach out on LinkedIn.';
-        status.className = 'form-status error';
-      }
-      btn.disabled = false;
-      btn.textContent = 'Send Message';
-    });
+  // Contact form — show success if redirected back with ?sent=1
+  if (new URLSearchParams(window.location.search).get('sent') === '1') {
+    const status = document.getElementById('form-status');
+    if (status) {
+      status.textContent = 'Message sent — thank you!';
+      status.className = 'form-status success';
+    }
+    // Scroll to contact section
+    setTimeout(() => {
+      document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' });
+    }, 300);
+    // Clean URL
+    history.replaceState(null, '', window.location.pathname);
   }
 </script>
 
