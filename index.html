@@ -385,7 +385,7 @@
 
   .timeline-item {
     display: grid;
-    grid-template-columns: 200px 1fr;
+    grid-template-columns: 140px 1fr;
     gap: 3rem;
     padding: 3rem 0;
     border-top: 1px solid rgba(245, 240, 232, 0.12);
@@ -731,9 +731,20 @@
     --light-muted: #7a7468;
   }
   [data-theme="dark"] .hero-right { background: #111; }
-  [data-theme="dark"] .experience { background: #111; }
-  [data-theme="dark"] .contact { background: #111; }
+  [data-theme="dark"] .experience { background: #111; color: #f5f0e8; }
+  [data-theme="dark"] .experience .section-title { color: #f5f0e8; }
+  [data-theme="dark"] .experience .timeline-period { color: #b5ad9f; }
+  [data-theme="dark"] .experience .timeline-company { color: #c4a882; }
+  [data-theme="dark"] .experience .timeline-content h3 { color: #f5f0e8; }
+  [data-theme="dark"] .experience .timeline-content p { color: #b5ad9f; }
+  [data-theme="dark"] .experience .timeline-tags span { color: #b5ad9f; }
+  [data-theme="dark"] .contact { background: #111; color: #f5f0e8; }
+  [data-theme="dark"] .contact .section-title { color: #f5f0e8; }
+  [data-theme="dark"] .contact .contact-subtitle { color: #b5ad9f; }
   [data-theme="dark"] footer { background: #111; border-top-color: rgba(245,240,232,0.06); }
+  [data-theme="dark"] footer span { color: #b5ad9f; }
+  [data-theme="dark"] .footer-social { color: #b5ad9f; }
+  [data-theme="dark"] .footer-top { color: #b5ad9f; }
   [data-theme="dark"] .expertise-card { background: rgba(255,255,255,0.03); border-color: rgba(245,240,232,0.08); }
   [data-theme="dark"] .expertise-card:hover { background: rgba(255,255,255,0.06); }
 
