@@ -218,13 +218,24 @@
     justify-content: center;
   }
 
-  .hero-monogram {
-    font-family: 'Instrument Serif', serif;
-    font-size: clamp(12rem, 20vw, 22rem);
-    color: rgba(245, 240, 232, 0.04);
+  .o-layer {
+    position: absolute; inset: 0; z-index: 0; pointer-events: none;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .o-ring {
+    position: absolute; border-radius: 50%; border: 0.5px solid;
+  }
+  .o-r1 { width: min(320px, 30%); height: min(320px, 30%); border-color: rgba(232,144,122,0.18); }
+  .o-r2 { width: min(550px, 50%); height: min(550px, 50%); border-color: rgba(245,240,232,0.1); }
+  .o-r3 { width: min(800px, 70%); height: min(800px, 70%); border-color: rgba(232,144,122,0.07); }
+  .o-r4 { width: min(1100px, 90%); height: min(1100px, 90%); border-color: rgba(245,240,232,0.05); }
+  .o-dot {
+    position: absolute; border-radius: 50%;
+    left: 50%; top: 50%;
+  }
+  #orbit-container {
     position: absolute;
-    line-height: 1;
-    user-select: none;
+    inset: 0;
   }
 
   .stats-column {
@@ -964,7 +975,13 @@
   </div>
   <div class="hero-right">
     <div class="hero-graphic">
-      <span class="hero-monogram">GM</span>
+      <div class="o-layer">
+        <div class="o-ring o-r1"></div>
+        <div class="o-ring o-r2"></div>
+        <div class="o-ring o-r3"></div>
+        <div class="o-ring o-r4"></div>
+        <div id="orbit-container"></div>
+      </div>
     </div>
     <div class="stats-column">
       <div class="stat-item">
@@ -1358,7 +1375,76 @@
       btn.textContent = 'Send Message';
     });
   }
-</script>
+
+    // === HERO ORBITING RINGS ===
+    (function() {
+      var baseOrbiters = [
+        { ring: 0, speed: 0.008, start: 0, color: '#e8907a', glow: true, size: 4 },
+        { ring: 0, speed: -0.005, start: 150, color: 'rgba(245,240,232,0.4)', size: 3 },
+        { ring: 1, speed: 0.004, start: 40, color: 'rgba(232,144,122,0.6)', size: 3 },
+        { ring: 1, speed: -0.003, start: 200, color: 'rgba(245,240,232,0.3)', size: 2.5 },
+        { ring: 2, speed: 0.0025, start: 90, color: '#e8907a', glow: true, size: 3.5 },
+        { ring: 2, speed: -0.002, start: 270, color: 'rgba(245,240,232,0.35)', size: 3 },
+        { ring: 2, speed: 0.003, start: 330, color: 'rgba(232,144,122,0.4)', size: 2.5 },
+        { ring: 3, speed: 0.0015, start: 60, color: 'rgba(245,240,232,0.25)', size: 2 },
+        { ring: 3, speed: -0.002, start: 180, color: 'rgba(232,144,122,0.5)', size: 2.5 },
+        { ring: 3, speed: 0.001, start: 290, color: 'rgba(245,240,232,0.2)', size: 2 },
+      ];
+      var oc = document.getElementById('orbit-container');
+      var orbiters = [];
+
+      function getRadii() {
+        // Read actual rendered ring sizes from the DOM
+        var els = ['o-r1','o-r2','o-r3','o-r4'].map(function(s) { return document.querySelector('.' + s); });
+        return els.filter(Boolean).map(function(el) { return el.offsetWidth / 2; });
+      }
+
+      function initOrbits() {
+        // Remove old dots
+        orbiters.forEach(function(d) { if (d.el && d.el.parentNode) d.el.parentNode.removeChild(d.el); });
+        orbiters = [];
+        var radii = getRadii();
+        // Create dots
+        baseOrbiters.forEach(function(d) {
+          var el = document.createElement('div');
+          el.className = 'o-dot';
+          var sz = d.size || 3;
+          var inset = -(sz / 2);
+          el.style.width = sz + 'px';
+          el.style.height = sz + 'px';
+          el.style.background = d.color;
+          el.style.borderRadius = '50%';
+          el.style.position = 'absolute';
+          el.style.margin = inset + 'px 0 0 ' + inset + 'px';
+          if (d.glow) el.style.boxShadow = '0 0 6px ' + d.color;
+          var r = radii[d.ring];
+          el.style.transform = 'translate(' + (Math.cos(d.start*Math.PI/180)*r) + 'px,' + (Math.sin(d.start*Math.PI/180)*r) + 'px)';
+          oc.appendChild(el);
+          orbiters.push({ el: el, r: r, speed: d.speed, angle: d.start });
+        });
+      }
+
+      if (oc) {
+        // Defer to ensure layout is computed
+        requestAnimationFrame(function() { requestAnimationFrame(initOrbits); });
+        var resizeTimer;
+        window.addEventListener('resize', function() {
+          clearTimeout(resizeTimer);
+          resizeTimer = setTimeout(function() {
+            requestAnimationFrame(initOrbits);
+          }, 150);
+        });
+        function animOrbits() {
+          orbiters.forEach(function(d) {
+            d.angle += d.speed;
+            d.el.style.transform = 'translate(' + (Math.cos(d.angle) * d.r) + 'px,' + (Math.sin(d.angle) * d.r) + 'px)';
+          });
+          requestAnimationFrame(animOrbits);
+        }
+        animOrbits();
+      }
+    })();
+  </script>
 
 </body>
 </html>
