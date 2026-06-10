@@ -310,6 +310,7 @@
     line-height: 1.85;
     color: var(--muted);
     margin-bottom: 1.5rem;
+    max-width: 680px;
   }
 
   .about-text p strong {
@@ -648,6 +649,16 @@
   .reveal.visible {
     opacity: 1;
     transform: translateY(0);
+  }
+
+  @media (min-width: 1600px) {
+    .about,
+    .experience,
+    .impact,
+    .industries,
+    .case-studies {
+      padding: 8rem 15%;
+    }
   }
 
   /* --- RESPONSIVE --- */
