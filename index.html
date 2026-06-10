@@ -491,9 +491,9 @@
   [data-theme="dark"] .industries { background: #1e1e1b; }
 
   .industry-list {
-    display: flex;
-    flex-direction: column;
-    gap: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 3rem;
   }
 
   .industry-row {
@@ -526,7 +526,6 @@
     display: flex;
     flex-wrap: wrap;
     gap: 0.5rem;
-    padding-left: 2.5rem;
   }
 
   .industry-tag {
@@ -711,7 +710,7 @@
     .expertise-grid { grid-template-columns: 1fr; }
     .impact-grid { grid-template-columns: 1fr; }
     .timeline-item { grid-template-columns: 1fr; gap: 0.5rem; }
-    .industry-tags { padding-left: 0; }
+    .industry-list { grid-template-columns: 1fr; }
     nav.menu-open { mix-blend-mode: normal; }
     nav .nav-links {
       display: none;
