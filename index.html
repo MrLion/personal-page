@@ -650,6 +650,46 @@
     transform: translateY(0);
   }
 
+  /* --- CONTENT WRAPPER --- */
+  .content-wrapper {
+    max-width: 1320px;
+    margin: 0 auto;
+  }
+
+  /* --- WIDE SCREEN (≥1440px) --- */
+  @media (min-width: 1440px) {
+    .cases-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .impact-grid {
+      grid-template-columns: repeat(6, 1fr);
+    }
+  }
+
+  @media (min-width: 1600px) {
+    section {
+      padding: 10rem 4rem;
+    }
+    .about {
+      gap: 8rem;
+    }
+    .cases-grid {
+      gap: 2.5rem;
+    }
+    .hero-name {
+      font-size: clamp(3rem, 5.5vw, 6.5rem);
+    }
+    .hero-left {
+      padding: 4rem 4rem 4rem 4rem;
+    }
+    .timeline-item {
+      gap: 4rem;
+    }
+    .expertise-grid {
+      gap: 2rem;
+    }
+  }
+
   /* --- RESPONSIVE --- */
   @media (max-width: 1024px) {
     .hero {
@@ -954,7 +994,8 @@
 
 <!-- ABOUT -->
 <section class="about" id="about">
-  <div class="about-text">
+  <div class="content-wrapper">
+    <div class="about-text">
     <div class="section-label reveal">About</div>
     <h2 class="section-title reveal">Building products that <em>matter</em></h2>
     <p class="reveal">A <strong>pragmatic product manager</strong> who brings over 15 years as a co-founder of successful engineering and system integration companies. Experience spans innovative startups to mid and large-scale enterprise products.</p>
@@ -983,11 +1024,13 @@
       <p>Serial entrepreneur and co-founder of multiple engineering and system integration companies. Proven ability to build organizations from the ground up, manage client relationships at the executive level, and drive strategic partnerships — including leading OpenEHR conference series that elevated company visibility industry-wide. Skilled at aligning cross-functional, cross-cultural distributed teams around shared goals and delivering outcome-driven results.</p>
     </div>
   </div>
+  </div>
 </section>
 
 <!-- EXPERIENCE -->
 <section class="experience" id="experience">
-  <div class="section-label reveal">Career</div>
+  <div class="content-wrapper">
+    <div class="section-label reveal">Career</div>
   <h2 class="section-title reveal">Professional Journey</h2>
   <div class="timeline">
     <div class="timeline-item reveal">
@@ -1063,6 +1106,7 @@
 
 <!-- IMPACT -->
 <section class="impact" id="impact">
+  <div class="content-wrapper">
   <div class="section-label reveal">Results</div>
   <h2 class="section-title reveal">Measured Impact</h2>
   <div class="impact-grid">
@@ -1083,11 +1127,13 @@
       <div class="impact-desc">Daily active users on launched B2B secure messenger</div>
     </div>
   </div>
+  </div>
 </section>
 
 <!-- INDUSTRIES -->
 <section class="industries" id="industries">
-  <div class="section-label reveal">Domains</div>
+  <div class="content-wrapper">
+    <div class="section-label reveal">Domains</div>
   <h2 class="section-title reveal">Industry Expertise</h2>
   <div class="industry-list">
     <div class="industry-row reveal">
@@ -1147,10 +1193,9 @@
     </div>
   </div>
 </section>
-
-<!-- CASE STUDIES -->
 <section class="case-studies" id="case-studies">
-  <div class="section-label reveal">Selected Work</div>
+  <div class="content-wrapper">
+    <div class="section-label reveal">Selected Work</div>
   <h2 class="section-title reveal">Case Studies</h2>
   <div class="cases-grid">
     <div class="case-card reveal">
@@ -1201,6 +1246,7 @@
       <p>Led product ownership for a tax research modernization program, driving the digital transformation from legacy content management to a Content-as-a-Service platform with integrated AI/ML capabilities, ontology-defined data models, and refined classification models.</p>
       <div class="case-result">Content-as-a-Service · AI/ML integration · Ontology design · Data model modernization</div>
     </div>
+  </div>
   </div>
 </section>
 
