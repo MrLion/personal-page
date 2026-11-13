@@ -1,0 +1,12 @@
+const assert=require('node:assert/strict');const {accept}=require('../reward-protocol.js');
+const source={},expected={source,origin:'https://mishchenko.us',challenge:'current-challenge'};
+const event={source,origin:expected.origin,data:{type:'butterfly:won',challenge:expected.challenge,score:10340,chain:12}};
+assert.deepEqual(accept(event,expected),{type:'butterfly:won',score:10340,chain:12});
+assert.equal(accept({...event,origin:'https://other.example'},expected),null);
+assert.equal(accept({...event,source:{}},expected),null);
+assert.equal(accept({...event,data:{...event.data,challenge:'previous-challenge'}},expected),null);
+assert.equal(accept(event,{...expected,challenge:null}),null);
+for(const fields of [{type:'butterfly:lost'},{score:-1},{score:NaN},{score:Infinity},{chain:0},{chain:1.5},{chain:'12'}])assert.equal(accept({...event,data:{...event.data,...fields}},expected),null);
+for(const data of [null,[],{},'won'])assert.equal(accept({...event,data},expected),null);
+assert.deepEqual(accept({...event,data:{type:'butterfly:ready',challenge:expected.challenge}},expected),{type:'butterfly:ready'});
+console.log('PASS same-origin current-frame challenge result; reject stale, external, malformed, and losing messages.');

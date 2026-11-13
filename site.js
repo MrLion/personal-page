@@ -1,0 +1,39 @@
+'use strict';
+const config=window.PERSONAL_SITE;
+const $=id=>document.getElementById(id),playDialog=$('playDialog'),rewardDialog=$('rewardDialog'),frame=$('gameFrame');
+const UNLOCK_KEY='gm-resume-unlocked-v1';let unlocked=false,session=null,loadingTimer=null,previousFocus=null;
+try{unlocked=localStorage.getItem(UNLOCK_KEY)==='yes'}catch{}
+function syncReward(){
+ $('prizeState').textContent=unlocked?'Unlocked — yours to keep ↗':'Waiting to be unlocked ⌁';
+ $('heroPlay').firstChild.textContent=unlocked?'Your résumé reward ':'Play for my résumé ';document.querySelector('.round-play').setAttribute('aria-label',unlocked?'Play The Butterfly Effect again':'Play The Butterfly Effect to unlock George’s résumé');
+ document.querySelectorAll('[data-reward]').forEach(el=>el.hidden=!unlocked);
+ const download=$('resumeDownload');download.hidden=!config.resumeUrl;$('resumePending').hidden=!!config.resumeUrl;
+ if(config.resumeUrl){download.href=config.resumeUrl;download.download=config.resumeFilename;}
+}
+function updateThemeLabel(){const dark=document.documentElement.dataset.theme==='dark';$('themeButton').setAttribute('aria-label',dark?'Switch to light theme':'Switch to dark theme');$('themeButton').title=dark?'Light theme':'Dark theme';}
+$('themeButton').addEventListener('click',()=>{const theme=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=theme;try{localStorage.setItem('theme',theme)}catch{}updateThemeLabel()});updateThemeLabel();
+function scrollLock(){document.body.classList.toggle('modal-open',playDialog.open||rewardDialog.open)}
+function showReward(){previousFocus=document.activeElement;syncReward();rewardDialog.showModal();scrollLock();}
+function clearGame(){clearTimeout(loadingTimer);session=null;frame.src='about:blank';$('gameLoading').hidden=true;}
+function closeGame(){if(playDialog.open)playDialog.close();clearGame();scrollLock();}
+function loadGame(){
+ session=crypto.randomUUID();$('gameLoading').replaceChildren(document.createTextNode('Setting your experiment in motion…'));$('gameLoading').hidden=false;
+ const url=new URL('game/index.html',location.href);url.search=new URLSearchParams({portfolio:'1',challenge:session});url.hash=new URLSearchParams({seed:config.challengeSeed,difficulty:config.challengeDifficulty,v:String(config.challengeVersion)});
+ frame.src=url.href;clearTimeout(loadingTimer);loadingTimer=setTimeout(()=>{if(!playDialog.open||$('gameLoading').hidden)return;const text=document.createElement('span');text.textContent='The experiment is taking a little longer to load.';const retry=document.createElement('button');retry.className='button button-accent';retry.textContent='Try loading again ↻';retry.addEventListener('click',loadGame);$('gameLoading').replaceChildren(text,retry);},15000);
+}
+function openGame(){previousFocus=document.activeElement;playDialog.showModal();scrollLock();loadGame();}
+document.querySelectorAll('[data-play]').forEach(button=>button.addEventListener('click',()=>{if(unlocked&&button.id==='heroPlay')showReward();else openGame()}));document.querySelectorAll('[data-reward]').forEach(button=>button.addEventListener('click',showReward));
+$('closeGame').addEventListener('click',closeGame);playDialog.addEventListener('cancel',event=>{event.preventDefault();closeGame()});playDialog.addEventListener('close',()=>{clearGame();scrollLock()});
+$('leaveForSummary').addEventListener('click',()=>{closeGame();$('summary').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});$('summaryTitle').tabIndex=-1;$('summaryTitle').focus({preventScroll:true})});
+function closeReward(){rewardDialog.close();scrollLock();previousFocus?.focus()}
+$('closeReward').addEventListener('click',closeReward);rewardDialog.addEventListener('close',scrollLock);rewardDialog.addEventListener('cancel',()=>queueMicrotask(scrollLock));$('rewardSummary').addEventListener('click',()=>{rewardDialog.close();scrollLock();$('summaryTitle').tabIndex=-1;requestAnimationFrame(()=>$('summaryTitle').focus({preventScroll:true}))});
+for(const dialog of [playDialog,rewardDialog])dialog.addEventListener('click',event=>{if(event.target!==dialog)return;const r=dialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom){if(dialog===playDialog)closeGame();else closeReward()}});
+window.addEventListener('message',event=>{
+ if(!playDialog.open||!session)return;const data=window.GMRewardProtocol.accept(event,{origin:location.origin,source:frame.contentWindow,challenge:session});if(!data)return;
+ if(data.type==='butterfly:ready'){clearTimeout(loadingTimer);$('gameLoading').hidden=true;}
+ else if(data.type==='butterfly:error'){$('gameLoading').textContent='The experiment couldn’t start. Close it and try again, or take the direct route below.';$('gameLoading').hidden=false;}
+ else if(data.type==='butterfly:won'){
+  unlocked=true;try{localStorage.setItem(UNLOCK_KEY,'yes')}catch{}closeGame();syncReward();showReward();
+ }
+});
+$('year').textContent=new Date().getFullYear();syncReward();
