@@ -4,7 +4,7 @@ const $=id=>document.getElementById(id),playDialog=$('playDialog'),rewardDialog=
 const UNLOCK_KEY='gm-resume-unlocked-v1';let unlocked=false,session=null,loadingTimer=null,victoryTimer=null,sessionWon=false,previousFocus=null;
 try{unlocked=localStorage.getItem(UNLOCK_KEY)==='yes'}catch{}
 function syncReward(){
- $('prizeState').textContent=unlocked?'Unlocked — yours to keep ↗':'Waiting to be unlocked ⌁';
+ $('prizeState').textContent=unlocked?'Unlocked — yours to keep ↗︎':'Waiting to be unlocked ⌁';
  $('heroPlay').firstChild.textContent=unlocked?'Your résumé reward ':'Play for my résumé ';document.querySelector('.round-play').setAttribute('aria-label',unlocked?'Play The Butterfly Effect again':'Play The Butterfly Effect to unlock George’s résumé');
  document.querySelectorAll('[data-reward]').forEach(el=>el.hidden=!unlocked);
  const download=$('resumeDownload');download.hidden=!config.resumeUrl;$('resumePending').hidden=!!config.resumeUrl;

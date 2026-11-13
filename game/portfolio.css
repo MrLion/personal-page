@@ -11,3 +11,5 @@ html.mobile-camera .actions button{min-height:44px}
 html.portfolio-complete .controls{display:none}
 
 .zone-help{position:absolute;right:12px;top:12px;min-height:36px;padding:0 12px;border:1px solid #8a8478;border-radius:3px;background:#252520ed;color:#e8dfd2;font:11px 'DM Sans',sans-serif}.zone-help:hover{border-color:#e8907a}html.portfolio-complete .zone-help{display:none}
+
+@media(max-width:950px){body{font-variant-emoji:text}}

@@ -20,3 +20,6 @@
 #playDialog.celebrating .game-intro{color:var(--accent)}
 @media(max-width:700px){.game-victory{padding:16px;gap:12px;flex-wrap:wrap}.victory-mark{width:34px;height:34px;font-size:19px}.victory-copy h3{font-size:25px}.victory-actions{width:100%;margin:4px 0 0;gap:16px}.victory-actions .button{padding:14px 15px;font-size:11px;gap:12px}.victory-actions .text-link{font-size:10px}}
 @media(max-height:500px){.game-victory{padding:10px 16px;gap:12px;flex-wrap:nowrap}.victory-copy .eyebrow,.victory-mark{display:none}.victory-copy h3{font-size:23px;margin:0 0 5px}.victory-actions{width:auto;margin-left:auto;gap:16px}.victory-actions .button{padding:12px 16px}.victory-actions .text-link{font-size:10px}}
+
+/* Ask mobile browsers to use text presentation for symbols. */
+@media(max-width:800px){body{font-variant-emoji:text}}
