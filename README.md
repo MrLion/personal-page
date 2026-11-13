@@ -28,7 +28,7 @@ X, Instagram, and Telegram all link to **@mintmrlion**. LinkedIn is retained in 
 
 1. The game loads only when a visitor chooses Play, filling the browser viewport. Each opening uses a fresh random seed for a newly composed, solution-verified machine; Reset preserves that machine for another attempt.
 2. A single connected chain in the real game earns the reward. A placement hint is available; the visitor still positions the bumper and launches.
-3. The parent page accepts a win only from its current, same-origin game frame and challenge. It closes the game and reveals the résumé download.
+3. The parent page accepts a win only from its current, same-origin game frame and challenge. It saves the reward immediately and keeps the completed machine visible. After a 1.5-second celebration, a result panel shows the score and connections. The visitor chooses Get my résumé to open the download, or Play another machine for a fresh challenge.
 4. The reward is remembered locally for return visits. The visitor can replay through the poster's play button or the invitation at the end of the page.
 5. Skip-to-summary, social contact links, and the game's direct-route exit work without winning.
 6. On phones, the camera starts at the bumper. Drag the bumper to place it; drag the background to pan, or pinch/use + and − to zoom. Overview shows the machine; Back to bumper returns to placement. Launch follows newly released mechanisms and zooms out when the attempt ends. Manual panning pauses following; Follow reaction resumes it. Reduced-motion settings use an overview during the reaction.
@@ -42,6 +42,7 @@ Replace `assets/george-mishchenko-resume.pdf`. If the name or path changes, upda
 ## Checks
 
 ```sh
+node tests/victory-flow.test.cjs
 node tests/mobile-camera.test.cjs
 node tests/reward-protocol.test.cjs
 node tests/site-smoke.test.cjs http://localhost:4175
