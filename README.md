@@ -27,7 +27,7 @@ X, Instagram, and Telegram all link to **@mintmrlion**. LinkedIn is retained in 
 ## Visitor flow
 
 1. The game loads only when a visitor chooses Play, filling the browser viewport. Each opening uses a fresh random seed for a newly composed, solution-verified machine; Reset preserves that machine for another attempt.
-2. A single connected chain in the real game earns the reward. A placement hint is available; the visitor still positions the bumper and launches.
+2. Scores belong to the current attempt and reset on retry; no saved best-score counter is shown. A single connected chain in the real game earns the reward. A placement hint is available; the visitor still positions the bumper and launches.
 3. The parent page accepts a win only from its current, same-origin game frame and challenge. It saves the reward immediately and keeps the completed machine visible. After a 1.5-second celebration, a result panel shows the score and connections. The visitor chooses Get my résumé to open the download, or Play another machine for a fresh challenge.
 4. The reward is remembered locally for return visits. The visitor can replay through the poster's play button or the invitation at the end of the page.
 5. Skip-to-summary, social contact links, and the game's direct-route exit work without winning.

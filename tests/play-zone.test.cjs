@@ -1,6 +1,6 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
 const source=fs.readFileSync(path.join(__dirname,'../game/game.js'),'utf8');
-const guidance=source.slice(source.indexOf('let guidanceDismissedAt='),source.indexOf('let best=0;'));
+const guidance=source.slice(source.indexOf('let guidanceDismissedAt='),source.indexOf('function tone('));
 const replay=source.slice(source.indexOf('window.replayPortfolioGuidance='),source.indexOf('window.focusPortfolioTool='));
 const render=source.slice(source.indexOf('function drawPortfolioGuidance('),source.indexOf('\nfunction draw(now)'));
 const reset=source.slice(source.indexOf('function reset(keepPlacement='),source.indexOf('\nButterflyPhysics.studies.forEach'));
