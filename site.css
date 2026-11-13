@@ -23,3 +23,17 @@
 
 /* Ask mobile browsers to use text presentation for symbols. */
 @media(max-width:800px){body{font-variant-emoji:text}}
+
+.personal-projects{display:grid;grid-template-columns:1fr 1.2fr;gap:7%;border-bottom:1px solid var(--line)}
+.projects-intro{font-size:15px;line-height:1.8;color:var(--muted)}
+.project-list{min-width:0;align-self:center}
+.project-link{display:grid;grid-template-columns:22px 1fr 32px;gap:20px;padding:30px 0;border-top:1px solid var(--line);text-decoration:none}
+.project-link:last-child{border-bottom:1px solid var(--line)}
+.project-index{font:10px 'JetBrains Mono',monospace;color:var(--accent);padding-top:3px}
+.project-category{font:9px 'JetBrains Mono',monospace;letter-spacing:1px;color:var(--muted)}
+.project-copy{min-width:0}.project-copy h3{font:400 clamp(30px,3vw,43px)/1.15 'Instrument Serif',serif;letter-spacing:-.6px;margin:12px 0}
+.project-copy p{font-size:14px;line-height:1.8;color:var(--muted)}
+.project-domain{display:block;font:10px 'JetBrains Mono',monospace;color:var(--accent);margin-top:19px;overflow-wrap:anywhere}
+.project-arrow{color:var(--accent);font-size:30px;transition:transform .2s;align-self:center}
+.project-link:hover .project-arrow{transform:translate(3px,-3px)}.project-link:hover h3{color:var(--accent)}
+@media(max-width:800px){.personal-projects{grid-template-columns:1fr;gap:32px}.projects-intro{font-size:14px}.project-link{gap:14px;padding:25px 0}.project-copy h3{font-size:33px}.site-header nav{gap:16px}}

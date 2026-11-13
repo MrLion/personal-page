@@ -55,3 +55,7 @@ Browser QA covers desktop/mobile layout, summary bypass, game loading and exit, 
 ## Deployment
 
 Deploy this folder as a static site, including `game/` and `assets/`. All local paths are relative. The existing repository remote and design documents are retained; no push or production deployment is performed by the local preview.
+
+## Adding personal projects
+
+Add an object to the `projects` list in `site.config.js` with `name`, `url`, and optional `category` and `description`. The page renders each entry in order, numbers it automatically, and opens external links in a new tab. Only HTTP/HTTPS links are accepted. No layout edits or build step are needed. FRED Economic Data is the first entry. A static first-project link remains available without JavaScript.

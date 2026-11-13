@@ -44,3 +44,21 @@ window.addEventListener('message',event=>{
  }
 });
 $('year').textContent=new Date().getFullYear();syncReward();
+
+function renderProjects(){
+ if(!Array.isArray(config.projects))return;
+ const links=[];
+ for(const project of config.projects){
+  let url;try{url=new URL(project.url);if(!['https:','http:'].includes(url.protocol)||!project.name)continue;}catch{continue;}
+  const link=document.createElement('a');link.className='project-link';link.href=url.href;link.target='_blank';link.rel='noopener noreferrer';link.setAttribute('aria-label',`Open ${project.name} (opens in a new tab)`);
+  const number=document.createElement('span');number.className='project-index';number.textContent=String(links.length+1).padStart(2,'0');number.setAttribute('aria-hidden','true');
+  const copy=document.createElement('div');copy.className='project-copy';
+  if(project.category){const category=document.createElement('span');category.className='project-category';category.textContent=project.category;copy.append(category);}
+  const title=document.createElement('h3');title.textContent=project.name;copy.append(title);
+  if(project.description){const description=document.createElement('p');description.textContent=project.description;copy.append(description);}
+  const domain=document.createElement('span');domain.className='project-domain';domain.textContent=url.hostname+(url.pathname==='/'?'':url.pathname);copy.append(domain);
+  const arrow=document.createElement('span');arrow.className='project-arrow';arrow.textContent='↗︎';arrow.setAttribute('aria-hidden','true');link.append(number,copy,arrow);links.push(link);
+ }
+ $('projectList').replaceChildren(...links);$('projects').hidden=links.length===0;
+}
+renderProjects();
