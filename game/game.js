@@ -157,7 +157,7 @@ function drawComposition(now){
  for(const b of g.balls){const owner=nodes.find(n=>n.actors.includes(b)),active=owner?.armed||(!owner&&g.released),color=owner?.id===g.tool.id?C.mint:C.cyan;ctx.globalAlpha=active?1:.48;circle(b.position.x,b.position.y,b.circleRadius,color,true,active?10:3);ctx.globalAlpha=1;}
  if(trail.length>1){ctx.beginPath();trail.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.strokeStyle='#b4f5cc65';ctx.lineWidth=1.5;ctx.stroke();}
  if(window.portfolioHint&&g.mode==='ready'){const h=window.portfolioHint;ctx.setLineDash([3,4]);circle(h.x,h.y,19,C.gold);ctx.setLineDash([]);line(h.x-5,h.y,h.x+5,h.y,C.gold);line(h.x,h.y-5,h.x,h.y+5,C.gold);}
- const z=g.spec.zone,b=g.bumper.position;ctx.fillStyle='#c45a3c0d';ctx.fillRect(z.x-8,z.y-8,z.w+16,z.h+16);ctx.strokeStyle='#e8907a80';ctx.setLineDash([3,5]);ctx.strokeRect(z.x-8,z.y-8,z.w+16,z.h+16);ctx.setLineDash([]);
+ const z=g.spec.zone,b=g.bumper.position;ctx.strokeStyle='#b5ad9f55';ctx.lineWidth=1;ctx.setLineDash([1,5]);ctx.strokeRect(z.x-8,z.y-8,z.w+16,z.h+16);ctx.setLineDash([]);
  circle(b.x,b.y,22,C.mint,false,12);circle(b.x,b.y,18,'#355546',true);circle(b.x,b.y,13,C.mint);line(b.x-5,b.y,b.x+5,b.y,C.mint);line(b.x,b.y-5,b.x,b.y+5,C.mint);
  if(g.mode==='ready'){text('MOVE',b.x,b.y+34,C.mint,8,'center');if(focused||(mobileMode&&mobileView!=='overview')){const r=g.tool.receiver;text('CATCH HERE',r.x,r.y-23,C.mint,8,'center');}}
  const gp=g.spec.goal;for(let i=0;i<g.spec.goalParents.length;i++)circle(gp.x+(i-(g.spec.goalParents.length-1)/2)*10,gp.y-64,3,nodes[g.spec.goalParents[i]].done?C.mint:'#47616a',true);
@@ -195,29 +195,20 @@ function drawAdvanced(now){
  for(const p of particles){ctx.globalAlpha=Math.max(0,p.life);circle(p.x,p.y,1.8,p.color,true);}ctx.globalAlpha=1;for(const p of popups){ctx.globalAlpha=Math.max(0,p.life);text(p.text,p.x,p.y,C.mint,14,'center');}ctx.globalAlpha=1;
 }
 
-// Screen-space guidance stays legible while the whole machine remains in view.
+// A soft screen-space halo identifies the bumper without resembling an obstacle.
 function drawPortfolioGuidance(now){
  if(!document.documentElement.classList.contains('portfolio-mode')||game.mode!=='ready')return;
  const opacity=guidanceDismissedAt?Math.max(0,1-(now-guidanceDismissedAt)/350):1;
- if(opacity&&!guidanceShown){guidanceShown=true;try{localStorage.setItem('butterfly-guidance-seen-v1','yes');}catch{}}
- const z=game.spec.zone,b=game.bumper.position;
- const left=Math.min(z.x-16,b.x-36),top=Math.min(z.y-16,b.y-36);
- const right=Math.max(z.x+z.w+16,b.x+36),bottom=Math.max(z.y+z.h+16,b.y+36);
- const w=Math.min(width-24,Math.max(64,(right-left)*scale)),h=Math.max(64,(bottom-top)*scale);
- const x=ox+(left+right)*scale/2-w/2;
- const y=oy+(top+bottom)*scale/2-h/2;
- if(x+w<0||x>width||y+h<0||y>height)return;
- ctx.save();
- if(opacity){ctx.globalAlpha=opacity;ctx.beginPath();ctx.rect(0,0,width,height);ctx.roundRect(x,y,w,h,4);ctx.fillStyle='#1a1a1873';ctx.fill('evenodd');}
- ctx.globalAlpha=1;
- ctx.shadowColor='#e8907a';ctx.shadowBlur=opacity&&!matchMedia('(prefers-reduced-motion: reduce)').matches?10+Math.sin(now*.002)*3:6;
- ctx.strokeStyle='#e8907a';ctx.lineWidth=1.5;ctx.beginPath();ctx.roundRect(x,y,w,h,4);ctx.stroke();ctx.shadowBlur=0;
- const labelW=Math.min(opacity?220:126,width-24),labelX=Math.max(12,Math.min(width-labelW-12,x));
- const labelH=opacity?46:29,labelY=Math.max(5,Math.min(height-labelH-5,y-labelH-10));
- ctx.fillStyle='#252520';ctx.beginPath();ctx.roundRect(labelX,labelY,labelW,labelH,3);ctx.fill();
- ctx.fillStyle='#e8907a';ctx.font='500 13px "DM Sans", sans-serif';ctx.textAlign='left';ctx.fillText(opacity?'① Start here':'① Your move',labelX+11,labelY+18);
- if(opacity){ctx.fillStyle='#f5f0e8';ctx.font='12px "DM Sans", sans-serif';ctx.fillText('Your move — drag this bumper',labelX+11,labelY+35);}
- ctx.restore();
+ if(!opacity)return;
+ const b=game.bumper.position,x=ox+b.x*scale,y=oy+b.y*scale;
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const r=Math.max(32,40*scale)*(reduced?1:1+.08*Math.sin(now*.002));
+ if(x+r<0||x-r>width||y+r<0||y-r>height)return;
+ if(!guidanceShown){guidanceShown=true;try{localStorage.setItem('butterfly-guidance-seen-v1','yes');}catch{}}
+ ctx.save();ctx.globalAlpha=opacity;
+ const glow=ctx.createRadialGradient(x,y,0,x,y,r);
+ glow.addColorStop(0,'#e8907a00');glow.addColorStop(.45,'#e8907a18');glow.addColorStop(.65,'#e8907a55');glow.addColorStop(1,'#e8907a00');
+ ctx.fillStyle=glow;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();ctx.restore();
 }
 
 function draw(now){ctx.clearRect(0,0,width,height);ctx.save();ctx.translate(ox,oy);ctx.scale(scale,scale);

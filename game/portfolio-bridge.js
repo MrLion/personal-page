@@ -23,5 +23,5 @@ if(new URLSearchParams(location.search).get('portfolio')==='1'){
 }
 
 if(new URLSearchParams(location.search).get('portfolio')==='1'){
- const highlight=document.createElement('button');highlight.type='button';highlight.id='highlightZone';highlight.className='zone-help';highlight.textContent='Highlight play zone';highlight.addEventListener('click',()=>window.replayPortfolioGuidance());document.querySelector('.stage').append(highlight);
+ const highlight=document.createElement('button');highlight.type='button';highlight.id='highlightZone';highlight.className='zone-help';highlight.textContent='Highlight bumper';highlight.addEventListener('click',()=>window.replayPortfolioGuidance());document.querySelector('.stage').append(highlight);
 }
