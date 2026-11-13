@@ -9,3 +9,5 @@ html.mobile-camera .actions button{min-height:44px}
 @media(max-height:500px){html.mobile-camera .actions{display:flex}html.mobile-camera .controls{padding:6px 12px}html.mobile-camera .actions button{min-width:0;flex:1;font-size:10px;padding:0 6px}html.mobile-camera .machinebar{height:28px;flex-basis:28px}html.mobile-camera .mobile-camera-tools span{display:none}}
 
 html.portfolio-complete .controls{display:none}
+
+.zone-help{position:absolute;right:12px;top:12px;min-height:36px;padding:0 12px;border:1px solid #8a8478;border-radius:3px;background:#252520ed;color:#e8dfd2;font:11px 'DM Sans',sans-serif}.zone-help:hover{border-color:#e8907a}html.portfolio-complete .zone-help{display:none}

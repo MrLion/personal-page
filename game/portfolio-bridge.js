@@ -21,3 +21,7 @@ if(new URLSearchParams(location.search).get('portfolio')==='1'){
  const resume=document.createElement('button');resume.id='resumeCamera';resume.type='button';resume.textContent='Follow reaction';resume.hidden=true;resume.onclick=()=>{mobileView='follow';mobileControls();};tools.append(resume);
  document.querySelector('.stage').append(tools);
 }
+
+if(new URLSearchParams(location.search).get('portfolio')==='1'){
+ const highlight=document.createElement('button');highlight.type='button';highlight.id='highlightZone';highlight.className='zone-help';highlight.textContent='Highlight play zone';highlight.addEventListener('click',()=>window.replayPortfolioGuidance());document.querySelector('.stage').append(highlight);
+}
