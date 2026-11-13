@@ -16,7 +16,7 @@ Open http://localhost:4175. Serve the files over HTTP; the embedded game and its
 
 - `index.html`: homepage copy, professional summary, selected work, experience, social links, and dialogs.
 - `site.css`: responsive design, light/dark themes, motion preferences, and the game invitation illustration. Uses the existing `DESIGN.md` typography and palette.
-- `site.config.js`: résumé asset and first challenge seed/version.
+- `site.config.js`: résumé asset and challenge difficulty/version.
 - `assets/george-mishchenko-resume.pdf`: the exact PDF chosen by the owner, copied without alteration.
 - `site.js`: dialog lifecycle, theme, game handshake, reward persistence, and résumé reveal.
 - `reward-protocol.js`: validates the current game frame, origin, challenge identifier, and result shape.
@@ -26,7 +26,7 @@ X, Instagram, and Telegram all link to **@mintmrlion**. LinkedIn is retained in 
 
 ## Visitor flow
 
-1. The game loads only when a visitor chooses Play.
+1. The game loads only when a visitor chooses Play, filling the browser viewport. Each opening uses a fresh random seed for a newly composed, solution-verified machine; Reset preserves that machine for another attempt.
 2. A single connected chain in the real game earns the reward. A placement hint is available; the visitor still positions the bumper and launches.
 3. The parent page accepts a win only from its current, same-origin game frame and challenge. It closes the game and reveals the résumé download.
 4. The reward is remembered locally for return visits. The visitor can replay through the poster's play button or the invitation at the end of the page.

@@ -18,7 +18,7 @@ function clearGame(){clearTimeout(loadingTimer);session=null;frame.src='about:bl
 function closeGame(){if(playDialog.open)playDialog.close();clearGame();scrollLock();}
 function loadGame(){
  session=crypto.randomUUID();$('gameLoading').replaceChildren(document.createTextNode('Setting your experiment in motion…'));$('gameLoading').hidden=false;
- const url=new URL('game/index.html',location.href);url.search=new URLSearchParams({portfolio:'1',challenge:session});url.hash=new URLSearchParams({seed:config.challengeSeed,difficulty:config.challengeDifficulty,v:String(config.challengeVersion)});
+ const url=new URL('game/index.html',location.href);url.search=new URLSearchParams({portfolio:'1',challenge:session});url.hash=new URLSearchParams({seed:crypto.randomUUID().replaceAll('-','').toUpperCase(),difficulty:config.challengeDifficulty,v:String(config.challengeVersion)});
  frame.src=url.href;clearTimeout(loadingTimer);loadingTimer=setTimeout(()=>{if(!playDialog.open||$('gameLoading').hidden)return;const text=document.createElement('span');text.textContent='The experiment is taking a little longer to load.';const retry=document.createElement('button');retry.className='button button-accent';retry.textContent='Try loading again ↻';retry.addEventListener('click',loadGame);$('gameLoading').replaceChildren(text,retry);},15000);
 }
 function openGame(){previousFocus=document.activeElement;playDialog.showModal();scrollLock();loadGame();}
