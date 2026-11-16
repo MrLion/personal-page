@@ -17,7 +17,7 @@ Open http://localhost:4175. Serve the files over HTTP; the embedded game and its
 - `index.html`: homepage copy, professional summary, selected work, experience, social links, and dialogs.
 - `site.css`: responsive design, light/dark themes, motion preferences, and the game invitation illustration. Uses the existing `DESIGN.md` typography and palette.
 - `site.config.js`: résumé asset and challenge difficulty/version.
-- `assets/george-mishchenko-resume.pdf`: the exact PDF chosen by the owner, copied without alteration.
+- `assets/george-mishchenko-resume.pdf`: the rebuilt two-page product leadership résumé, copied without alteration.
 - `site.js`: dialog lifecycle, theme, game handshake, reward persistence, and résumé reveal.
 - `reward-protocol.js`: validates the current game frame, origin, challenge identifier, and result shape.
 - `game/`: the working procedural game bundled locally. `portfolio.css` and `portfolio-bridge.js` adapt it to the page. The game UI emits a real result event; its physics and generator modules are unchanged.
@@ -38,7 +38,7 @@ The résumé reveal is a playful client-side interaction, not access control: a 
 
 ## Updating the résumé
 
-Replace `assets/george-mishchenko-resume.pdf`. If the name or path changes, update `resumeUrl` and `resumeFilename` in `site.config.js`. A missing résumé configuration hides the download instead of creating a broken link.
+Replace `assets/george-mishchenko-resume.pdf` and change the version in `resumeUrl` so returning visitors receive the new file. If the name or path changes, update `resumeUrl` and `resumeFilename` in `site.config.js`. A missing résumé configuration hides the download instead of creating a broken link.
 
 ## Checks
 

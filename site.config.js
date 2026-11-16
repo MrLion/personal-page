@@ -1,7 +1,7 @@
 /* Choose the résumé PDF, place it in assets/, then set resumeUrl below. */
 window.PERSONAL_SITE = Object.freeze({
-  resumeUrl: 'assets/george-mishchenko-resume.pdf',
-  resumeFilename: 'George-Mishchenko-Resume.pdf',
+  resumeUrl: 'assets/george-mishchenko-resume.pdf?v=20261116',
+  resumeFilename: 'George-Mishchenko-Product-Leadership-Resume.pdf',
   challengeDifficulty: 'flow',
   challengeVersion: 3,
   // Add another entry here to publish another personal project.
